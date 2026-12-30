@@ -33,7 +33,7 @@ npm run telegram -- ids
 
 ## 3. Supabase (base et médias)
 
-1. Crée un compte sur https://supabase.com, puis un projet, région **Frankfurt (eu-central-1)**. Garde le mot de passe de la base.
+1. Crée un compte sur https://supabase.com, puis un projet, région **West EU (Ireland)**, la même que dans `vercel.json` (`dub1`). Garde le mot de passe de la base.
 2. Bouton **Connect** → **Transaction pooler** (port 6543). Copie l'adresse dans `DATABASE_URL` et remplace `[YOUR-PASSWORD]`. Si le mot de passe contient des symboles, choisis-en plutôt un en lettres et chiffres.
 3. **Project Settings → API Keys** : copie une clé **secrète** (`sb_secret_…`) dans `SUPABASE_SECRET_KEY`, et l'adresse du projet (`https://xxxx.supabase.co`) dans `SUPABASE_URL`.
 4. Crée les tables :
