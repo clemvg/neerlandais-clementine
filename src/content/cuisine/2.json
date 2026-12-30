@@ -1,0 +1,27 @@
+{
+  "title": "Naar de markt",
+  "intro": "Direction le marché ! Tu vas acheter des légumes, demander un prix et découvrir deux mots typiquement belges : « ajuin » et « look ».",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"de ajuin","fr":"l'oignon"},
+    {"nl":"de look","fr":"l'ail"},
+    {"nl":"de wortel","fr":"la carotte"},
+    {"nl":"de aardappel","fr":"la pomme de terre"},
+    {"nl":"een kilo","fr":"un kilo"},
+    {"nl":"hoeveel","fr":"combien"},
+    {"nl":"Ik had graag…","fr":"Je voudrais…"},
+    {"nl":"Anders nog iets?","fr":"Et avec ça ?"}
+  ],
+  "exercises": [
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"ajuin","word":"de ajuin"},{"image":"look","word":"de look"},{"image":"wortel","word":"de wortel"},{"image":"aardappel","word":"de aardappel"}],"explanation":"« Ajuin » et « look » sont les mots courants en Flandre. Aux Pays-Bas, on dit « ui » et « knoflook ».","focus":"Légumes"},
+    {"type":"mcq","prompt":"Comment demander poliment un kilo de carottes ?","question":"","options":["Ik ben graag een kilo wortelen.","Geef wortelen!","Ik had graag een kilo wortelen."],"correct":[2],"explanation":"« Ik had graag… » est la formule polie dans les magasins belges, comme « je voudrais… ».","focus":"Commander poliment"},
+    {"type":"cloze","prompt":"Complète la question.","text":"___ kost een kilo aardappelen?","hint":"« Combien coûte… ? »","answers":["Hoeveel","Wat"],"explanation":"« Hoeveel kost…? » et « Wat kost…? » sont tous les deux corrects pour demander un prix.","focus":"Mots interrogatifs"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Je voudrais trois oignons. »","tokens":["ik","had","graag","drie","ajuinen"],"answers":["Ik had graag drie ajuinen."],"explanation":"Le verbe « had » reste en 2e position, suivi de « graag ». Le pluriel de « ajuin » est « ajuinen ».","focus":"Commander poliment"},
+    {"type":"mcq","prompt":"La marchande te demande :","question":"Anders nog iets?","options":["Et avec ça ?","C'est pour ici ?","Vous payez par carte ?"],"correct":[0],"explanation":"« Anders nog iets? » = « Autre chose ? ». Tu peux répondre « Nee, dat is alles, dank u ».","focus":"Au magasin"},
+    {"type":"cloze","prompt":"Complète avec le mot « kilo ».","text":"Twee ___ tomaten, alstublieft.","hint":"« Deux kilos de tomates… »","answers":["kilo"],"explanation":"Après un nombre, « kilo », « gram », « liter » et « euro » restent au singulier : twee kilo, drie euro.","focus":"Quantités au singulier"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Non, c'est tout, merci. »","tokens":["nee","dat","is","alles","dank u"],"answers":["Nee, dat is alles, dank u."],"explanation":"« Dat is alles » = « c'est tout ». « Dank u » est poli ; avec un ami, on dit « dank je » ou, très souvent en Flandre, « merci ».","focus":"Au magasin"},
+    {"type":"mcq","prompt":"Quelle phrase est correcte ?","question":"","options":["Ik koop vier aardappel.","Ik koop vier aardappelen.","Ik koop vier de aardappelen."],"correct":[1],"explanation":"Après un nombre supérieur à un, le nom se met au pluriel : vier aardappelen. (« Aardappels » existe aussi.)","focus":"Pluriels"},
+    {"type":"cloze","prompt":"Accorde l'adjectif « vers » (frais).","text":"Ik zoek de ___ champignons.","hint":"de + adjectif + nom","answers":["verse"],"explanation":"Après « de », l'adjectif prend un « -e » : de verse champignons. Il n'y a pas de -e seulement avec « een » + un mot en « het » : een vers ei.","focus":"Adjectif avec -e"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Aujourd'hui, j'achète du fromage au marché. »","tokens":["vandaag","koop","ik","kaas","op de markt"],"answers":["Vandaag koop ik kaas op de markt.","Ik koop vandaag kaas op de markt.","Vandaag koop ik op de markt kaas.","Op de markt koop ik vandaag kaas."],"explanation":"Si la phrase commence par « vandaag », le verbe reste en 2e position et le sujet passe derrière : « Vandaag koop ik… ».","focus":"Inversion"}
+  ]
+}

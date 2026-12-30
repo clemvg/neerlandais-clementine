@@ -1,0 +1,27 @@
+{
+  "title": "Het recept lezen",
+  "intro": "Une recette, c'est une suite d'ordres : snij, bak, roer… L'impératif est très facile en néerlandais : c'est simplement le radical du verbe, sans terminaison.",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"snijden","fr":"couper"},
+    {"nl":"bakken","fr":"cuire à la poêle ou au four"},
+    {"nl":"koken","fr":"cuire à l'eau, cuisiner"},
+    {"nl":"roeren","fr":"mélanger, remuer"},
+    {"nl":"toevoegen","fr":"ajouter"},
+    {"nl":"eerst","fr":"d'abord"},
+    {"nl":"daarna","fr":"ensuite"},
+    {"nl":"het recept","fr":"la recette"}
+  ],
+  "exercises": [
+    {"type":"mcq","prompt":"Que veut dire « roeren » ?","question":"Goed roeren!","options":["couper","remuer","éplucher"],"correct":[1],"explanation":"« Roeren » = remuer. Dans les recettes, l'infinitif seul sert souvent d'instruction : « Goed roeren » = bien remuer.","focus":"Verbes de cuisine"},
+    {"type":"cloze","prompt":"Mets « snijden » à l'impératif.","text":"___ de ajuin in stukjes.","hint":"« Coupe l'oignon en morceaux. »","answers":["Snij","Snijd"],"explanation":"L'impératif est le radical du verbe. « Snij » est la forme la plus courante, « snijd » est aussi correct.","focus":"Impératif"},
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"ei","word":"het ei"},{"image":"boter","word":"de boter"},{"image":"zout","word":"het zout"},{"image":"melk","word":"de melk"}],"explanation":"« Ei » et « zout » sont des mots en « het », « boter » et « melk » des mots en « de ».","focus":"Aliments de base"},
+    {"type":"order","prompt":"Remets dans l'ordre : « D'abord, je coupe les carottes. »","tokens":["eerst","snijd","ik","de wortelen"],"answers":["Eerst snijd ik de wortelen.","Ik snijd eerst de wortelen.","Ik snijd de wortelen eerst."],"explanation":"Après « eerst », le verbe vient tout de suite, puis le sujet : « Eerst snijd ik… ».","focus":"Ordre des étapes"},
+    {"type":"mcq","prompt":"Tu fais un œuf à la poêle. Quelle phrase convient ?","question":"","options":["Ik kook een ei in water.","Ik was een ei.","Ik bak een ei."],"correct":[2],"explanation":"« Bakken » = cuire dans un corps gras ou au four. « Koken » = cuire dans l'eau. Un œuf sur le plat : een gebakken ei (ou « een spiegelei »).","focus":"Koken ou bakken"},
+    {"type":"cloze","prompt":"Complète avec la particule du verbe « toevoegen ».","text":"Voeg het zout ___.","hint":"toevoegen = ajouter","answers":["toe"],"explanation":"« Toevoegen » est séparable : la particule « toe » part à la fin de la phrase. Voeg het zout toe.","focus":"Verbes à particule"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Mélange la farine et les œufs. »","tokens":["meng","de bloem","en","de eieren"],"answers":["Meng de bloem en de eieren.","Meng de eieren en de bloem."],"explanation":"« Meng » est l'impératif de « mengen ». Attention : « de bloem » veut dire la farine… et aussi la fleur !","focus":"Impératif"},
+    {"type":"mcq","prompt":"Que veut dire « daarna » ?","question":"Bak de ajuin. Daarna voeg je de look toe.","options":["ensuite","avant","pendant"],"correct":[0],"explanation":"« Eerst… daarna… » = « d'abord… ensuite… ». Après « daarna », le verbe vient juste avant le sujet : daarna voeg je…","focus":"Ordre des étapes"},
+    {"type":"cloze","prompt":"Mets « ei » au pluriel.","text":"Je hebt drie ___ nodig.","hint":"« Il te faut trois œufs. »","answers":["eieren"],"explanation":"« Ei » a un pluriel irrégulier : eieren. Comme « kind » → « kinderen ».","focus":"Pluriels irréguliers"},
+    {"type":"order","prompt":"Remets dans l'ordre : « J'ai besoin d'un peu de lait. »","tokens":["ik","heb","een beetje","melk","nodig"],"answers":["Ik heb een beetje melk nodig."],"explanation":"« Nodig hebben » = avoir besoin de. « Nodig » se place à la fin : ik heb … nodig.","focus":"Avoir besoin de"}
+  ]
+}

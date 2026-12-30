@@ -1,0 +1,27 @@
+{
+  "title": "In de keuken",
+  "intro": "On ouvre les tiroirs ! Aujourd'hui, les ustensiles et le geste de base : demander un objet. Pour demander gentiment : « Mag ik… ? » (Puis-je avoir… ?).",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"het mes","fr":"le couteau"},
+    {"nl":"de lepel","fr":"la cuillère"},
+    {"nl":"de vork","fr":"la fourchette"},
+    {"nl":"het bord","fr":"l'assiette"},
+    {"nl":"de pan","fr":"la poêle, la casserole"},
+    {"nl":"de kom","fr":"le bol"},
+    {"nl":"de frigo","fr":"le frigo"},
+    {"nl":"de schuif","fr":"le tiroir (en Belgique)"}
+  ],
+  "exercises": [
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"mes","word":"het mes"},{"image":"lepel","word":"de lepel"},{"image":"kom","word":"de kom"},{"image":"pan","word":"de pan"}],"explanation":"« Mes » est un mot en « het » : het mes. Les trois autres prennent « de » : de lepel, de kom, de pan.","focus":"Ustensiles"},
+    {"type":"mcq","prompt":"Tu veux un couteau. Que dis-tu ?","question":"","options":["Mag ik een mes, alsjeblieft?","Ben ik een mes, alsjeblieft?","Moet ik een mes, alsjeblieft?"],"correct":[0],"explanation":"« Mag ik…? » sert à demander poliment quelque chose. « Moet ik » veut dire « dois-je », et « ben ik » « suis-je ».","focus":"Demander avec « Mag ik »"},
+    {"type":"cloze","prompt":"Complète avec le bon article : de ou het.","text":"Waar ligt ___ mes?","hint":"« Où est le couteau ? »","answers":["het"],"explanation":"On dit « het mes ». Il n'y a pas de règle simple : mieux vaut apprendre chaque mot avec son article.","focus":"Articles de / het"},
+    {"type":"order","prompt":"Remets dans l'ordre : « La fourchette est dans le tiroir. »","tokens":["de vork","ligt","in","de schuif"],"answers":["De vork ligt in de schuif.","In de schuif ligt de vork."],"explanation":"Un objet posé à plat « ligt » (est couché). En Belgique, un tiroir se dit « de schuif » ; aux Pays-Bas, « de lade ».","focus":"Verbe en 2e position"},
+    {"type":"mcq","prompt":"Que veut dire « de frigo » ?","question":"De melk staat in de frigo.","options":["le four","l'évier","le réfrigérateur"],"correct":[2],"explanation":"En Flandre, on dit « de frigo ». Aux Pays-Bas, tu entendras plutôt « de koelkast », aussi compris partout en Belgique.","focus":"Mots de Belgique"},
+    {"type":"cloze","prompt":"Complète avec le verbe « staan » conjugué.","text":"De borden ___ in de kast.","hint":"« Les assiettes sont dans l'armoire. » (pluriel)","answers":["staan"],"explanation":"Pour une assiette, un verre ou une bouteille, on utilise « staan » (être debout). Au pluriel, la forme est l'infinitif : de borden staan.","focus":"Staan / liggen"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Puis-je avoir une cuillère, s'il te plaît ? »","tokens":["mag","ik","een","lepel","alsjeblieft"],"answers":["Mag ik een lepel, alsjeblieft?","Mag ik alsjeblieft een lepel?"],"explanation":"Dans une question, le verbe passe en tête : « Mag ik… ». « Alsjeblieft » s'emploie avec quelqu'un que tu tutoies, « alstublieft » pour vouvoyer.","focus":"Demander avec « Mag ik »"},
+    {"type":"mcq","prompt":"Quel est le pluriel de « het bord » ?","question":"","options":["de bords","de borden","de bordes"],"correct":[1],"explanation":"La plupart des noms prennent « -en » au pluriel : bord → borden. Et au pluriel, l'article est toujours « de ».","focus":"Pluriels"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Ik eet soep met een ___.","hint":"l'objet qu'on utilise pour la soupe","answers":["lepel","soeplepel"],"explanation":"« Ik eet soep met een lepel » : je mange la soupe avec une cuillère. Une grande cuillère à soupe se dit aussi « soeplepel ».","focus":"Vocabulaire de la cuisine"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Il n'y a pas de fourchette sur la table. »","tokens":["er","ligt","geen","vork","op tafel"],"answers":["Er ligt geen vork op tafel.","Op tafel ligt er geen vork."],"explanation":"« Geen » remplace « een » dans une phrase négative : een vork → geen vork. « Op tafel » s'emploie sans article.","focus":"Négation avec « geen »"}
+  ]
+}

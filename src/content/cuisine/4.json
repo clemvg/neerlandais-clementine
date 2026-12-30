@@ -1,0 +1,27 @@
+{
+  "title": "Hoeveel en hoe lang?",
+  "intro": "Grammes, cuillères et minutes : aujourd'hui on mesure ! Attention au grand piège de l'heure : « half zes » ne veut pas dire 6 h 30.",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"de eetlepel","fr":"la cuillère à soupe"},
+    {"nl":"de koffielepel","fr":"la cuillère à café"},
+    {"nl":"een snuifje zout","fr":"une pincée de sel"},
+    {"nl":"de helft","fr":"la moitié"},
+    {"nl":"een half uur","fr":"une demi-heure"},
+    {"nl":"een kwartier","fr":"un quart d'heure"},
+    {"nl":"te veel","fr":"trop"},
+    {"nl":"genoeg","fr":"assez"}
+  ],
+  "exercises": [
+    {"type":"mcq","prompt":"À quelle heure mange-t-on ?","question":"We eten om half zes.","options":["à 5 h 30","à 6 h 30","à 6 h 00"],"correct":[0],"explanation":"« Half zes » = à mi-chemin vers six heures, donc 5 h 30. C'est l'erreur classique des francophones !","focus":"L'heure avec « half »"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Voeg een ___ zout toe.","hint":"une pincée","answers":["snuifje","snufje"],"explanation":"« Een snuifje zout » = une pincée de sel. La variante « snufje » est également correcte.","focus":"Mesures"},
+    {"type":"order","prompt":"Remets dans l'ordre : « La soupe doit cuire vingt minutes. »","tokens":["de soep","moet","twintig","minuten","koken"],"answers":["De soep moet twintig minuten koken.","Twintig minuten moet de soep koken."],"explanation":"Avec « moeten », le deuxième verbe va à l'infinitif, tout à la fin : moet … koken.","focus":"Durées"},
+    {"type":"mcq","prompt":"Que veut dire « een koffielepel suiker » ?","question":"","options":["une tasse de sucre","une cuillère à soupe de sucre","une cuillère à café de sucre"],"correct":[2],"explanation":"« Koffielepel » est courant en Belgique ; aux Pays-Bas, on dit « theelepel ». La cuillère à soupe, c'est « de eetlepel ».","focus":"Mesures"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"De taart staat een half ___ in de oven.","hint":"« une demi-heure »","answers":["uur"],"explanation":"« Een half uur » = une demi-heure. On dit « het uur », donc « half » ne prend pas de -e.","focus":"Durées"},
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"wekker","word":"de wekker"},{"image":"lepel","word":"de lepel"},{"image":"ei","word":"het ei"},{"image":"citroen","word":"de citroen"}],"explanation":"« De wekker » est le réveil. En cuisine, on utilise « de kookwekker » ou « de timer » pour surveiller la cuisson.","focus":"Autour du temps et des mesures"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Il y a trop de sel dans la soupe. »","tokens":["er","zit","te veel","zout","in de soep"],"answers":["Er zit te veel zout in de soep.","In de soep zit er te veel zout."],"explanation":"« Te veel » = trop. Pour un ingrédient contenu dans quelque chose, on utilise volontiers « zitten » : er zit zout in.","focus":"Te veel / genoeg"},
+    {"type":"mcq","prompt":"Il est 7 h 15. Que dis-tu ?","question":"","options":["Het is kwart voor zeven.","Het is kwart over zeven.","Het is half zeven."],"correct":[1],"explanation":"« Kwart over » = et quart, « kwart voor » = moins le quart. « Half zeven » = 6 h 30.","focus":"L'heure"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Is er ___ brood voor iedereen?","hint":"assez","answers":["genoeg"],"explanation":"« Genoeg » = assez. Devant un nom, il se place avant : genoeg brood. Avec un adjectif, il se place après : warm genoeg.","focus":"Te veel / genoeg"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Combien de temps le poulet doit-il cuire au four ? »","tokens":["hoe lang","moet","de kip","in de oven"],"answers":["Hoe lang moet de kip in de oven?"],"explanation":"« Hoe lang » = combien de temps. Avec « moet … in de oven », le deuxième verbe est sous-entendu, c'est très naturel.","focus":"Mots interrogatifs"}
+  ]
+}

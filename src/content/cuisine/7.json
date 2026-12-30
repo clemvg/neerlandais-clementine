@@ -1,0 +1,27 @@
+{
+  "title": "Zondag: wafels!",
+  "intro": "Dernier jour : on fait des gaufres et on révise toute la semaine. « Eerst », « daarna », les quantités, le passé et quelques douceurs. Smakelijk!",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"de wafel","fr":"la gaufre"},
+    {"nl":"de bloem","fr":"la farine"},
+    {"nl":"de suiker","fr":"le sucre"},
+    {"nl":"de confituur","fr":"la confiture"},
+    {"nl":"een tas koffie","fr":"une tasse de café"},
+    {"nl":"het deeg","fr":"la pâte"},
+    {"nl":"zoet","fr":"sucré"},
+    {"nl":"zelfgemaakt","fr":"fait maison"}
+  ],
+  "exercises": [
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"wafel","word":"de wafel"},{"image":"chocolade","word":"de chocolade"},{"image":"honing","word":"de honing"},{"image":"koekje","word":"het koekje"}],"explanation":"Les diminutifs en « -je » sont toujours des mots en « het » : de koek → het koekje.","focus":"Douceurs"},
+    {"type":"mcq","prompt":"Que demande ton hôte ?","question":"Wil je een tas koffie?","options":["Si tu veux un sac de café","Si tu veux du café en grains","Si tu veux une tasse de café"],"correct":[2],"explanation":"En Belgique, « een tas koffie » est une tasse. Aux Pays-Bas, on dit « een kop koffie », et « een tas » y est un sac !","focus":"Mots de Belgique"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Ik heb 250 ___ bloem nodig.","hint":"« 250 grammes »","answers":["gram","g"],"explanation":"Après un nombre, « gram » reste au singulier : 250 gram bloem. Et pas de « de » entre les deux !","focus":"Mesures (révision)"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Ensuite, nous ajoutons le sucre. »","tokens":["daarna","voegen","we","de suiker","toe"],"answers":["Daarna voegen we de suiker toe.","We voegen daarna de suiker toe.","We voegen de suiker daarna toe."],"explanation":"« Daarna » en tête, puis le verbe, puis le sujet. La particule « toe » ferme la phrase.","focus":"Ordre des étapes (révision)"},
+    {"type":"mcq","prompt":"Quel est le diminutif de « de wafel » ?","question":"","options":["het wafeltje","de wafeltje","het wafelje"],"correct":[0],"explanation":"Après une finale en -el, on ajoute « -tje » : wafeltje. Et un diminutif prend toujours « het ».","focus":"Diminutifs"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Ik eet mijn wafel met ___ van aardbeien.","hint":"la confiture","answers":["confituur","jam"],"explanation":"« Confituur » est le mot belge ; aux Pays-Bas, on dit « jam ».","focus":"Mots de Belgique"},
+    {"type":"order","prompt":"Remets dans l'ordre : « J'ai fait des gaufres hier. »","tokens":["ik","heb","gisteren","wafels","gemaakt"],"answers":["Ik heb gisteren wafels gemaakt.","Gisteren heb ik wafels gemaakt."],"explanation":"Le participe « gemaakt » se place à la fin, et le moment (« gisteren ») vient avant l'objet « wafels ».","focus":"Place du participe (révision)"},
+    {"type":"mcq","prompt":"Quel groupe est correct ?","question":"","options":["de ei, de mes, het lepel","het ei, het mes, de lepel","het ei, de mes, de lepel"],"correct":[1],"explanation":"À retenir de cette semaine : het ei, het mes, het bord, het zout… mais de lepel, de vork, de pan.","focus":"Articles de / het (révision)"},
+    {"type":"cloze","prompt":"Accorde l'adjectif « lekker ».","text":"Dat zijn ___ wafels!","hint":"« Ce sont de bonnes gaufres ! »","answers":["lekkere"],"explanation":"Devant un nom pluriel, l'adjectif prend « -e » : lekkere wafels.","focus":"Adjectif avec -e (révision)"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Je mange une gaufre parce que j'ai faim. »","tokens":["ik","eet","een wafel","omdat","ik","honger","heb"],"answers":["Ik eet een wafel omdat ik honger heb.","Omdat ik honger heb, eet ik een wafel."],"explanation":"Après « omdat » (parce que), le verbe va à la fin : omdat ik honger heb. On dit « honger hebben », comme en français.","focus":"Subordonnée avec « omdat »"}
+  ]
+}

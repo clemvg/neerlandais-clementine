@@ -1,0 +1,24 @@
+{
+  "title": "Les indispensables",
+  "intro": "Une petite révision des phrases qui servent tous les jours en Belgique. Rien de neuf, juste de bons réflexes.",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"Goeiemorgen","fr":"Bonjour (le matin)"},
+    {"nl":"Hoe gaat het?","fr":"Comment ça va ?"},
+    {"nl":"Tot straks","fr":"À tout à l'heure"},
+    {"nl":"Dank je wel","fr":"Merci beaucoup"},
+    {"nl":"Ik versta het niet","fr":"Je ne comprends pas"}
+  ],
+  "exercises": [
+    {"type":"mcq","prompt":"Il est 8 h du matin. Que dis-tu à ta collègue ?","question":"","options":["Goeienacht!","Goeiemorgen!","Goeienavond!"],"correct":[1],"explanation":"« Goeiemorgen » le matin, « goeienavond » le soir, « goeienacht » au moment de dormir.","focus":"Saluer"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Ik ___ Clémentine.","hint":"« Je m'appelle… »","answers":["heet"],"explanation":"« Heten » = s'appeler : ik heet. On peut aussi dire « Ik ben Clémentine ».","focus":"Se présenter"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Pouvez-vous parler plus lentement ? »","tokens":["kan","u","wat","trager","spreken"],"answers":["Kan u wat trager spreken?"],"explanation":"« Trager » = plus lentement, très courant en Flandre. « Langzamer » est aussi correct.","focus":"Demander de répéter"},
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"trein","word":"de trein"},{"image":"fiets","word":"de fiets"},{"image":"bus","word":"de bus"},{"image":"auto","word":"de auto"}],"explanation":"Tous les moyens de transport courants prennent « de » : de trein, de fiets, de bus, de auto.","focus":"Se déplacer"},
+    {"type":"mcq","prompt":"Que réponds-tu ?","question":"Hoe gaat het?","options":["Goed, dank je. En met jou?","Ik ga naar huis.","Het is tien uur."],"correct":[0],"explanation":"« En met jou? » = et toi ? Avec quelqu'un que tu vouvoies : « En met u? »","focus":"Prendre des nouvelles"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Sorry, ik versta het ___.","hint":"« je ne comprends pas »","answers":["niet"],"explanation":"« Niet » rend la phrase négative. « Verstaan » = comprendre ce qu'on entend.","focus":"Négation avec « niet »"},
+    {"type":"order","prompt":"Remets dans l'ordre : « J'habite en Belgique. »","tokens":["ik","woon","in","België"],"answers":["Ik woon in België.","In België woon ik."],"explanation":"« Wonen in » = habiter à / en. « België » prend un tréma : Bel-gi-ë.","focus":"Parler de soi"},
+    {"type":"mcq","prompt":"Tu reverras cette personne tout à l'heure. Que dis-tu ?","question":"","options":["Tot straks!","Tot volgend jaar!","Welkom!"],"correct":[0],"explanation":"« Tot straks » = à tout à l'heure. « Tot morgen » = à demain.","focus":"Prendre congé"},
+    {"type":"cloze","prompt":"Conjugue « zijn ».","text":"Wij ___ moe.","hint":"« Nous sommes fatigués. »","answers":["zijn"],"explanation":"ik ben, jij bent, hij is, wij zijn. Au pluriel, c'est toujours « zijn ».","focus":"Verbe zijn"},
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"huis","word":"het huis"},{"image":"deur","word":"de deur"},{"image":"sleutel","word":"de sleutel"},{"image":"bed","word":"het bed"}],"explanation":"« Huis » et « bed » prennent « het », « deur » et « sleutel » prennent « de ».","focus":"À la maison"}
+  ]
+}

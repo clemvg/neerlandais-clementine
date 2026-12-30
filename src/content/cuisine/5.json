@@ -1,0 +1,27 @@
+{
+  "title": "Stoofvlees met frieten",
+  "intro": "On raconte le repas d'hier ! Pour parler du passé : hebben ou zijn + participe. Le participe se met à la fin de la phrase. Et ici on dit « frieten », jamais « patat » !",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"het stoofvlees","fr":"les carbonnades"},
+    {"nl":"de frieten","fr":"les frites"},
+    {"nl":"de pint","fr":"la bière (au verre)"},
+    {"nl":"gisteren","fr":"hier"},
+    {"nl":"gekookt","fr":"cuisiné, cuit"},
+    {"nl":"gegeten","fr":"mangé"},
+    {"nl":"gedronken","fr":"bu"},
+    {"nl":"goesting hebben","fr":"avoir envie"}
+  ],
+  "exercises": [
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"frieten","word":"de frieten"},{"image":"pint","word":"de pint"},{"image":"garnaal","word":"de garnaal"},{"image":"vlees","word":"het vlees"}],"explanation":"« De garnaal » : pense aux « garnaalkroketten », les croquettes aux crevettes. « Een pint » est une bière ordinaire au verre.","focus":"Plats belges"},
+    {"type":"mcq","prompt":"Que veut dire cette phrase ?","question":"Ik heb goesting in frieten.","options":["J'ai peur des frites.","J'ai envie de frites.","J'ai fini mes frites."],"correct":[1],"explanation":"« Goesting hebben in » = avoir envie de. Un mot typiquement flamand ! Aux Pays-Bas : « Ik heb zin in frietjes ».","focus":"Mots de Belgique"},
+    {"type":"cloze","prompt":"Mets « koken » au participe passé.","text":"Ik heb gisteren stoofvlees ___.","hint":"« Hier, j'ai cuisiné des carbonnades. »","answers":["gekookt"],"explanation":"Participe régulier : ge- + radical + -t ou -d. Ici, le radical « kook » finit par k, donc « -t » : gekookt.","focus":"Participe passé régulier"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Nous avons mangé des frites. »","tokens":["we","hebben","frieten","gegeten"],"answers":["We hebben frieten gegeten."],"explanation":"L'auxiliaire est en 2e position et le participe « gegeten » tout à la fin.","focus":"Place du participe"},
+    {"type":"mcq","prompt":"Quel est le participe passé de « drinken » ?","question":"Hij heeft een pint …","options":["gedrinkt","gedrank","gedronken"],"correct":[2],"explanation":"« Drinken » est irrégulier : ik drink, ik dronk, ik heb gedronken. À apprendre par cœur !","focus":"Participe passé irrégulier"},
+    {"type":"cloze","prompt":"Complète avec hebben ou zijn, conjugué.","text":"Ik ___ naar de frituur gegaan.","hint":"« Je suis allée à la friterie. »","answers":["ben"],"explanation":"Avec « gaan », le passé se forme avec « zijn », comme « être » en français : ik ben gegaan. « De frituur » est la friterie belge.","focus":"Hebben ou zijn"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Hier, j'ai bu une bière. »","tokens":["gisteren","heb","ik","een pint","gedronken"],"answers":["Gisteren heb ik een pint gedronken.","Ik heb gisteren een pint gedronken."],"explanation":"« Gisteren » en tête : le verbe suit, puis le sujet. Le participe reste à la fin.","focus":"Inversion"},
+    {"type":"mcq","prompt":"On te demande quelle sauce tu veux. Que réponds-tu ?","question":"Welke saus wil je erbij?","options":["Met mayonaise, alstublieft.","Om zeven uur, alstublieft.","In de oven, alstublieft."],"correct":[0],"explanation":"« Welke saus? » = quelle sauce ? « Met mayonaise » = avec de la mayonnaise. Le mot « erbij » signifie « avec ».","focus":"À la friterie"},
+    {"type":"cloze","prompt":"Mets « eten » au participe passé.","text":"Heb je al ___?","hint":"« As-tu déjà mangé ? »","answers":["gegeten"],"explanation":"« Eten » → « gegeten » : attention au double « ge ». « Al » veut dire « déjà ».","focus":"Participe passé irrégulier"},
+    {"type":"order","prompt":"Remets dans l'ordre : « As-tu envie de carbonnades ? »","tokens":["heb","je","goesting","in","stoofvlees"],"answers":["Heb je goesting in stoofvlees?"],"explanation":"Après « heb » + « je » inversé, le verbe perd son -t : jij hebt → heb je? La préposition est toujours « in ».","focus":"Avoir envie"}
+  ]
+}

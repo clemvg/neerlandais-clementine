@@ -1,0 +1,27 @@
+{
+  "title": "Samen aan tafel",
+  "intro": "À table ! Que dire avant de manger, pour demander le sel, faire un compliment ou refuser gentiment une troisième portion ? Voici les phrases qui sauvent.",
+  "level": "A2",
+  "vocabulary": [
+    {"nl":"Smakelijk!","fr":"Bon appétit !"},
+    {"nl":"Schol! / Santé!","fr":"Santé !"},
+    {"nl":"lekker","fr":"bon, délicieux"},
+    {"nl":"doorgeven","fr":"passer (un plat)"},
+    {"nl":"nog een beetje","fr":"encore un peu"},
+    {"nl":"Ik heb genoeg gehad.","fr":"J'ai assez mangé."},
+    {"nl":"de rekening","fr":"l'addition"},
+    {"nl":"aan tafel","fr":"à table"}
+  ],
+  "exercises": [
+    {"type":"mcq","prompt":"Tout le monde est servi. Que dis-tu ?","question":"","options":["Smakelijk!","Beterschap!","Tot ziens!"],"correct":[0],"explanation":"« Smakelijk! » = bon appétit. « Beterschap! » se dit à un malade, et « Tot ziens! » pour dire au revoir.","focus":"Formules à table"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Peux-tu me passer le sel ? »","tokens":["kan","je","het zout","doorgeven"],"answers":["Kan je het zout doorgeven?"],"explanation":"« Kan je…? » en début de question, l'infinitif « doorgeven » à la fin. « Kun je…? » est aussi correct.","focus":"Demander à table"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"Het is heel ___!","hint":"« C'est très bon ! »","answers":["lekker"],"explanation":"« Lekker » se dit de tout ce qui est bon à manger. « Heel lekker » = très bon.","focus":"Faire un compliment"},
+    {"type":"match","prompt":"Associe chaque image à son mot","pairs":[{"image":"brood","word":"het brood"},{"image":"wijn","word":"de wijn"},{"image":"kaas","word":"de kaas"},{"image":"bord","word":"het bord"}],"explanation":"« Brood » et « bord » prennent « het ». Astuce : « brood » (pain) et « bord » (assiette) ont presque les mêmes lettres !","focus":"À table"},
+    {"type":"mcq","prompt":"On te propose une troisième portion. Comment refuser poliment ?","question":"Wil je nog een beetje?","options":["Ja, graag!","Nee, dank je, ik heb genoeg gehad.","Nee, dat is vies."],"correct":[1],"explanation":"« Ik heb genoeg gehad » = j'ai eu assez. « Ja, graag » accepte, et « vies » (dégoûtant) serait très impoli !","focus":"Accepter ou refuser"},
+    {"type":"cloze","prompt":"Conjugue « willen » avec « jij ».","text":"___ je nog wat water?","hint":"« Veux-tu encore un peu d'eau ? »","answers":["Wil"],"explanation":"« Jij wilt » ou « jij wil », mais en question, quand « je » suit le verbe, il n'y a pas de -t : « Wil je…? ».","focus":"Verbes modaux"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Puis-je avoir l'addition, s'il vous plaît ? »","tokens":["mag","ik","de rekening","alstublieft"],"answers":["Mag ik de rekening, alstublieft?","Mag ik alstublieft de rekening?"],"explanation":"« De rekening » = l'addition. « Alstublieft » vouvoie : c'est ce qu'il faut avec un serveur.","focus":"Au restaurant"},
+    {"type":"mcq","prompt":"Que veut dire « Ik lust geen vis » ?","question":"","options":["Je n'ai pas de poisson.","Je ne pêche jamais.","Je n'aime pas le poisson."],"correct":[2],"explanation":"« Lusten » s'emploie uniquement pour la nourriture : aimer le goût. « Ik lust geen… » = je n'aime pas…","focus":"Goûts"},
+    {"type":"cloze","prompt":"Complète la phrase.","text":"We eten vanavond ___ met de buren.","hint":"ensemble","answers":["samen"],"explanation":"« Samen » = ensemble. « De buren » sont les voisins et « vanavond » veut dire ce soir.","focus":"Vocabulaire du repas"},
+    {"type":"order","prompt":"Remets dans l'ordre : « Je trouve que c'est très bon. »","tokens":["ik","vind","dat","het","heel lekker","is"],"answers":["Ik vind dat het heel lekker is."],"explanation":"Après « dat » (que), le verbe conjugué part à la fin : dat het heel lekker is.","focus":"Subordonnée avec « dat »"}
+  ]
+}
