@@ -78,7 +78,7 @@ export class FakeLlm implements Llm {
     switch (req.task) {
       case "themes": {
         const ideas = d.ideas as { id: number; body: string }[];
-        const titles = [...ideas.slice(0, 3).map((i) => ({ title: i.body.slice(0, 60) || "Une photo", why: "Tiré de vos idées", ideaIds: [i.id] })),
+        const titles = [...ideas.slice(0, 3).map((i) => ({ title: i.body.slice(0, 60).replace(/[\uD800-\uDBFF]$/, "") || "Une photo", why: "Tiré de vos idées", ideaIds: [i.id] })),
           { title: "Un week-end à Gand", why: "Pour parler de sorties", ideaIds: [] },
           { title: "Chez le médecin", why: "Utile au quotidien", ideaIds: [] },
           { title: "Prendre le train", why: "Pour voyager en Flandre", ideaIds: [] }];

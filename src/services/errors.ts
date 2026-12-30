@@ -14,7 +14,7 @@ export async function recordError(db: Db, ex: Exercise, today: string) {
     `insert into errors (exercise_id, exercise, stage, error_date, due_date)
      values ($1, $2::text::jsonb, 0, $3::text::date, $4::text::date)
      on conflict (exercise_id) do update set stage = 0, error_date = excluded.error_date, due_date = excluded.due_date,
-       wrong_count = errors.wrong_count + 1, status = 'active'`,
+       wrong_count = errors.wrong_count + 1, status = 'active' where errors.status <> 'reported'`,
     [ex.id, json(ex), today, addDays(today, STEPS[0]!)]);
 }
 

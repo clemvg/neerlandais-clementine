@@ -7,6 +7,7 @@ import { getLesson, lessonsBetween, replaceContent } from "./lessons";
 import { getSettings } from "./settings";
 import { UserError } from "./sessions";
 import { withIds } from "@/lib/lesson";
+import { tag } from "@/lib/text";
 import * as msg from "./messages";
 
 export type JobType = "themes" | "plan" | "lesson" | "revise" | "photo";
@@ -134,11 +135,15 @@ const handlers: Record<JobType, (ctx: Ctx, job: Job) => Promise<void>> = {
   },
 
   async revise(ctx, job) {
-    const { lessonId, feedback } = job.payload;
-    const l = await getLesson(ctx.db, lessonId);
-    const [w] = l.week_id ? await ctx.db.q<{ idea_ids: number[] }>("select idea_ids from weeks where id = $1", [l.week_id]) : [];
-    const next = await reviseLesson(ctx, l.content, feedback, w?.idea_ids ?? []);
-    await replaceContent(ctx, lessonId, next, "draft");
+    const { lessonId, feedback, applied } = job.payload;
+    // Si seul l'envoi Telegram avait échoué, on ne corrige pas une deuxième fois.
+    if (!applied) {
+      const l = await getLesson(ctx.db, lessonId);
+      const [w] = l.week_id ? await ctx.db.q<{ idea_ids: number[] }>("select idea_ids from weeks where id = $1", [l.week_id]) : [];
+      const next = await reviseLesson(ctx, l.content, feedback, w?.idea_ids ?? []);
+      await replaceContent(ctx, lessonId, next, "draft");
+      await ctx.db.q("update jobs set payload = payload || '{\"applied\": true}'::jsonb where id = $1", [job.id]);
+    }
     const m = msg.lessonPreview(ctx.config.appUrl, await getLesson(ctx.db, lessonId), "✨ Leçon corrigée", { keepJobId: job.id });
     await ctx.telegram.send(ctx.config.adminId, m.text, m.keyboard);
   },
@@ -166,11 +171,12 @@ export async function freeDates(ctx: Ctx, weekStart: string): Promise<string[]> 
   return Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)).filter((d) => d > today && !taken.has(d));
 }
 
-export async function chooseTheme(ctx: Ctx, weekId: number, index: number): Promise<string> {
+export async function chooseTheme(ctx: Ctx, weekId: number, index: number, titleTag: string): Promise<string> {
   return ctx.db.tx(async (db) => {
     const [w] = await db.q<Week>("select * from weeks where id = $1 for update", [weekId]);
     const t = w?.proposals[index];
     if (!w || !t) throw new UserError("Proposition introuvable.");
+    if (tag(t.title) !== titleTag) throw new UserError("Ces thèmes ont été remplacés. Choisis dans le dernier message.");
     if (w.status !== "proposed") throw new UserError(`Le thème « ${w.theme} » est déjà choisi.`);
     await db.q("update weeks set theme = $2, idea_ids = $3::text::jsonb, status = 'generating' where id = $1", [weekId, t.title, json(t.ideaIds)]);
     await enqueue(db, ctx.now(), "plan", { weekId });
@@ -185,7 +191,7 @@ async function finishWeek(ctx: Ctx, weekId: number) {
   if (r!.n) return;
   await ctx.db.q("update weeks set status = 'ready' where id = $1", [weekId]);
   const w = await getWeek(ctx.db, weekId);
-  const m = msg.week(ctx.config.appUrl, w.start_date, w.theme, await lessonsBetween(ctx.db, w.start_date, addDays(w.start_date, 6)), "🍊 La semaine est prête !");
+  const m = msg.week(ctx.config.appUrl, w.start_date, w.theme, await lessonsBetween(ctx.db, w.start_date, addDays(w.start_date, 6)), "🍊 La semaine est prête !", ctx.now());
   await notify(ctx, m);
 }
 

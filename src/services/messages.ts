@@ -1,6 +1,7 @@
 import { esc, type Keyboard } from "@/adapters/telegram";
 import { frenchDate } from "@/lib/time";
-import type { LessonRow } from "./lessons";
+import { clip, tag } from "@/lib/text";
+import { versionOf, type LessonRow } from "./lessons";
 import type { Theme } from "./generation";
 import type { Progress } from "./progress";
 import type { Exercise } from "@/lib/lesson";
@@ -29,7 +30,7 @@ export function themes(weekId: number, weekStart: string, list: Theme[], again: 
   return {
     text: `🗓 <b>Thème de la semaine du ${frenchDate(weekStart)}</b>\n${again ? "Voici trois autres idées :" : "Lequel choisis-tu ?"}\n\n` +
       list.map((t, i) => `${i + 1}. <b>${esc(t.title)}</b>${t.why ? `\n${esc(t.why)}` : ""}`).join("\n\n"),
-    keyboard: [...list.map((t, i) => [{ text: `${i + 1}. ${t.title}`.slice(0, 60), data: `theme:${weekId}:${i}` }]), [{ text: "🔄 Trois autres thèmes", data: `themes:${weekId}` }]],
+    keyboard: [...list.map((t, i) => [{ text: clip(`${i + 1}. ${t.title}`, 60), data: `theme:${weekId}:${i}:${tag(t.title)}` }]), [{ text: "🔄 Trois autres thèmes", data: `themes:${weekId}` }]],
   };
 }
 
@@ -53,7 +54,7 @@ export function lessonPreview(appUrl: string, l: LessonRow, heading: string, opt
   return {
     text,
     keyboard: [
-      [...(l.status === "draft" ? [{ text: "✅ Valider", data: `ok:${l.id}` }] : []), { text: "✏️ Modifier", data: `edit:${l.id}` }],
+      [...(l.status === "draft" ? [{ text: "✅ Valider", data: `ok:${l.id}:${versionOf(l)}` }] : []), { text: "✏️ Modifier", data: `edit:${l.id}` }],
       [{ text: "👀 Voir comme elle", webApp: `${appUrl}/lecon?apercu=${l.id}` }, { text: "🛠 Détail", webApp: `${appUrl}/admin/lecon/${l.id}` }],
       ...(l.previous_content ? [[{ text: "↩️ Version précédente", data: `undo:${l.id}` }]] : []),
       ...(opts.keepJobId ? [[{ text: "📌 Retenir cette remarque pour la suite", data: `keep:${opts.keepJobId}` }]] : []),
@@ -61,14 +62,14 @@ export function lessonPreview(appUrl: string, l: LessonRow, heading: string, opt
   };
 }
 
-export function week(appUrl: string, start: string, theme: string | null, lessons: LessonRow[], heading: string): Message {
+export function week(appUrl: string, start: string, theme: string | null, lessons: LessonRow[], heading: string, now: Date): Message {
   const drafts = lessons.filter((l) => l.status === "draft").length;
   return {
     text: `${heading}\n<b>${esc(theme ?? "Sans thème")}</b>, semaine du ${frenchDate(start)}\n\n` +
       (lessons.length ? lessons.map((l) => `${STATUS[l.status].slice(0, 2)} ${frenchDate(l.date)} : ${esc(l.content.title)}`).join("\n") : "Aucune leçon pour l'instant.") +
       `\n\n${drafts ? `${plural(drafts, "leçon")} à valider. Sans validation, une révision part à la place.` : "Rien à valider."}`,
     keyboard: [
-      ...(drafts ? [[{ text: `✅ Tout valider (${drafts})`, data: `okall:${start}` }]] : []),
+      ...(drafts ? [[{ text: `✅ Tout valider (${drafts})`, data: `okall:${start}:${now.getTime().toString(36)}` }]] : []),
       ...lessons.map((l) => [{ text: `${STATUS[l.status].slice(0, 2)} ${frenchDate(l.date)}`, data: `day:${l.id}` }]),
       [{ text: "🛠 Ouvrir l'écran admin", webApp: `${appUrl}/admin` }],
     ],

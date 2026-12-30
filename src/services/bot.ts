@@ -4,8 +4,9 @@ import { esc, MAX_FILE, type Keyboard } from "@/adapters/telegram";
 import { roleOf } from "@/lib/auth";
 import { addDays, brussels, frenchDate, mondayOf, nextMonday } from "@/lib/time";
 import { addIdea, addMedia, addRemark, addWord, allowedMime, removeIdea } from "./ideas";
-import { chooseTheme, enqueue, getWeek } from "./jobs";
-import { approveAll, approveLesson, getLesson, lessonOn, lessonsBetween, undoContent, type LessonRow } from "./lessons";
+import { chooseTheme, enqueue, freeDates, getWeek } from "./jobs";
+import { clip } from "@/lib/text";
+import { approveAll, approveLesson, getLesson, lessonOn, lessonsBetween, requestRevision, undoContent, type LessonRow } from "./lessons";
 import { getProgress } from "./progress";
 import { UserError } from "./sessions";
 import * as msg from "./messages";
@@ -15,11 +16,11 @@ export type TgUpdate = {
   update_id: number;
   message?: {
     message_id: number; from?: { id: number }; chat: { id: number; type: string };
-    text?: string; caption?: string; photo?: File[]; video?: File; document?: File;
+    text?: string; caption?: string; media_group_id?: string; photo?: File[]; video?: File; document?: File;
   };
   callback_query?: { id: string; from: { id: number }; data?: string; message?: { chat: { id: number; type: string } } };
 };
-type State = { wait: "feedback"; lessonId: number } | { wait: "caption"; ideaId: number } | { wait: "remark" } | { wait: "word" };
+type State = { wait: "feedback"; lessonId: number } | { wait: "caption"; ideaIds: number[]; album?: string } | { wait: "album"; album: string; caption: string } | { wait: "remark" } | { wait: "word" };
 
 export async function handleUpdate(ctx: Ctx, u: TgUpdate): Promise<void> {
   const from = u.callback_query?.from.id ?? u.message?.from?.id;
@@ -80,12 +81,11 @@ async function adminMessage(ctx: Ctx, m: NonNullable<TgUpdate["message"]>, say: 
   await setState(ctx, null);
   switch (state?.wait) {
     case "feedback": {
-      await getLesson(ctx.db, state.lessonId);
-      await enqueue(ctx.db, ctx.now(), "revise", { lessonId: state.lessonId, feedback: text.slice(0, 2000) });
+      await requestRevision(ctx, state.lessonId, clip(text, 2000));
       await say("Je corrige et je te remontre la leçon. Rien ne part sans ta validation."); return;
     }
     case "caption":
-      await ctx.db.q("update ideas set body = $2 where id = $1", [state.ideaId, text.slice(0, 1000)]);
+      await ctx.db.q("update ideas set body = $2 where id = any(select jsonb_array_elements_text($1::text::jsonb)::int)", [json(state.ideaIds), clip(text, 1000)]);
       await say("Légende ajoutée 💡"); return;
     case "remark": return command(ctx, "remarque", text, say);
     case "word": return command(ctx, "mot", text, say);
@@ -99,10 +99,18 @@ async function adminFile(ctx: Ctx, m: NonNullable<TgUpdate["message"]>, file: Fi
   if (!allowedMime(mime)) { await say("Ce format n'est pas pris en charge. Envoie une photo (JPEG, PNG, WebP) ou une vidéo (MP4, MOV, WebM)."); return; }
   if ((file.file_size ?? 0) > MAX_FILE) { await say("Ce fichier dépasse 20 Mo. Envoie une version plus légère."); return; }
   const mediaId = await addMedia(ctx, await ctx.telegram.download(file.file_id), mime);
-  const id = await addIdea(ctx, "admin", m.caption ?? "", "idee", mediaId);
+  // Un album arrive en plusieurs messages et une seule photo porte la légende : elle vaut pour toutes.
+  const album = m.media_group_id;
+  const state = album ? await getState(ctx) : null;
+  const caption = m.caption?.trim() || (state?.wait === "album" && state.album === album ? state.caption : "");
+  const id = await addIdea(ctx, "admin", caption, "idee", mediaId);
   const del: Keyboard = [[{ text: "🗑 Supprimer", data: `delidea:${id}` }]];
-  if (m.caption?.trim()) { await setState(ctx, null); await say("💡 Ajouté à la boîte à idées, avec sa légende.", del); }
-  else { await setState(ctx, { wait: "caption", ideaId: id }); await say("💡 Bien reçu. Écris-moi maintenant sa légende : c'est elle qui guide la leçon.", del); }
+  const waiting = state?.wait === "caption" && state.album === album ? state.ideaIds : [];
+  if (caption) {
+    if (waiting.length) await ctx.db.q("update ideas set body = $2 where id = any(select jsonb_array_elements_text($1::text::jsonb)::int)", [json(waiting), clip(caption, 1000)]);
+    await setState(ctx, album ? { wait: "album", album, caption } : null);
+    await say("💡 Ajouté à la boîte à idées, avec sa légende.", del);
+  } else { await setState(ctx, { wait: "caption", ideaIds: [...waiting, id], album }); await say("💡 Bien reçu. Écris-moi maintenant sa légende : c'est elle qui guide la leçon.", del); }
 }
 
 async function requestThemes(ctx: Ctx, weekStart: string, again: boolean) {
@@ -112,12 +120,13 @@ async function requestThemes(ctx: Ctx, weekStart: string, again: boolean) {
      and not exists (select 1 from jobs where status in ('queued','running') and type in ('plan','lesson') and (payload->>'weekId')::int = weeks.id)`, [weekStart]);
   const [w] = await ctx.db.q<{ status: string }>("select status from weeks where start_date = $1::text::date", [weekStart]);
   if (w?.status === "generating") throw new UserError("La semaine est déjà en préparation.");
+  if (!(await freeDates(ctx, weekStart)).length) throw new UserError("La semaine prochaine est déjà complète. Revois-la avec /semaine.");
   await enqueue(ctx.db, ctx.now(), "themes", { weekStart, again });
 }
 
 export async function weekMessage(ctx: Ctx, start: string, heading = "🗓 Ta semaine") {
   const [w] = await ctx.db.q<{ theme: string | null }>("select theme from weeks where start_date = $1::text::date", [start]);
-  return msg.week(ctx.config.appUrl, start, w?.theme ?? null, await lessonsBetween(ctx.db, start, addDays(start, 6)), heading);
+  return msg.week(ctx.config.appUrl, start, w?.theme ?? null, await lessonsBetween(ctx.db, start, addDays(start, 6)), heading, ctx.now());
 }
 const showLesson = (ctx: Ctx, say: Say, l: LessonRow, heading: string) => { const m = msg.lessonPreview(ctx.config.appUrl, l, heading); return say(m.text, m.keyboard); };
 
@@ -159,7 +168,7 @@ async function command(ctx: Ctx, cmd: string, arg: string, say: Say) {
     }
     case "idees": {
       const list = await ctx.db.q<{ author: string; body: string; media_id: number | null }>("select author, body, media_id from ideas where used_at is null order by id desc limit 20");
-      await say(list.length ? `💡 <b>Boîte à idées</b>\n${list.map((i) => `• ${i.media_id ? "📷 " : ""}${esc(i.body.slice(0, 120)) || "<i>sans légende</i>"}${i.author === "student" ? ` 💚 ${esc(ctx.config.studentName)}` : ""}`).join("\n")}` : "La boîte à idées est vide. Envoie-moi un texte, une photo ou une vidéo.",
+      await say(list.length ? `💡 <b>Boîte à idées</b>\n${list.map((i) => `• ${i.media_id ? "📷 " : ""}${esc(clip(i.body, 120)) || "<i>sans légende</i>"}${i.author === "student" ? ` 💚 ${esc(ctx.config.studentName)}` : ""}`).join("\n")}` : "La boîte à idées est vide. Envoie-moi un texte, une photo ou une vidéo.",
         [[{ text: "🛠 Gérer", webApp: `${ctx.config.appUrl}/admin?onglet=idees` }]]);
       return;
     }
@@ -173,27 +182,27 @@ async function command(ctx: Ctx, cmd: string, arg: string, say: Say) {
 }
 
 async function adminButton(ctx: Ctx, cb: NonNullable<TgUpdate["callback_query"]>, say: Say) {
-  const [action, a = "", b = ""] = (cb.data ?? "").split(":");
+  const [action, a = "", b = "", c = ""] = (cb.data ?? "").split(":");
   const id = Number(a);
   const ok = (t?: string) => ctx.telegram.answerCallback(cb.id, t);
   try {
     switch (action) {
       case "theme": {
-        const theme = await chooseTheme(ctx, id, Number(b));
+        const theme = await chooseTheme(ctx, id, Number(b), c);
         await ok("C'est parti !");
         await say(`🍊 <b>${esc(theme)}</b> : je prépare la semaine. Tu recevras tout pour validation, compte quelques minutes.`); return;
       }
       case "themes": await requestThemes(ctx, (await getWeek(ctx.db, id)).start_date, true); return ok("Je cherche…");
       case "ok": {
-        const l = await approveLesson(ctx, id);
+        const l = await approveLesson(ctx, id, b);
         await ok("Validée ✅");
         await say(`✅ « ${esc(l.content.title)} » partira ${frenchDate(l.date)}.`); return;
       }
       case "okall": {
         if (!/^\d{4}-\d\d-\d\d$/.test(a)) return ok();
-        const n = await approveAll(ctx, a, addDays(a, 6));
+        const { approved: n, skipped } = await approveAll(ctx, a, addDays(a, 6), parseInt(b, 36) || 0);
         await ok(`${n} validée(s)`);
-        await say(n ? `✅ ${n} leçon${n > 1 ? "s" : ""} validée${n > 1 ? "s" : ""}.` : "Rien à valider."); return;
+        await say((n ? `✅ ${n} leçon${n > 1 ? "s" : ""} validée${n > 1 ? "s" : ""}.` : "Rien de validé.") + (skipped ? `\n${skipped} à relire, modifiée${skipped > 1 ? "s" : ""} depuis ce message : /semaine` : "")); return;
       }
       case "day": await ok(); await showLesson(ctx, say, await getLesson(ctx.db, id), "📖 Leçon"); return;
       case "edit": {

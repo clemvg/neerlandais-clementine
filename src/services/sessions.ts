@@ -63,7 +63,7 @@ export async function buildReview(db: Db, date: string, level: Lesson["level"]):
      from sessions s join lessons l on l.id = s.lesson_id
      where s.date < $1::text::date and s.date >= $2::text::date order by s.date desc`, [date, addDays(date, -45)]);
   const wrong = new Set((await db.q<{ exercise_id: string }>("select exercise_id from errors where status <> 'reported'")).map((r) => r.exercise_id));
-  const reported = new Set((await db.q<{ exercise_id: string }>("select exercise_id from errors where status = 'reported'")).map((r) => r.exercise_id));
+  const reported = new Set((await db.q<{ exercise_id: string }>("select exercise->>'id' as exercise_id from reports")).map((r) => r.exercise_id));
   const seen = new Map<string, Exercise>();
   for (const p of past) for (const i of p.items) seen.set(i.exercise.id, i.exercise);
   const spare = withIds(fallback as Lesson, "secours").exercises;

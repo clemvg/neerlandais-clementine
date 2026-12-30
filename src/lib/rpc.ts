@@ -7,9 +7,8 @@ import { answerSchema, lessonSchema, type Exercise } from "./lesson";
 import { ensureSession, getSession, getStreak, reportExercise, submitAnswer, UserError } from "@/services/sessions";
 import { getSettings, saveSettings, settingsSchema } from "@/services/settings";
 import { addIdea, addRemark, addWord, removeIdea } from "@/services/ideas";
-import { approveAll, approveLesson, getLesson, lessonsBetween, replaceContent, undoContent } from "@/services/lessons";
+import { approveAll, approveLesson, getLesson, lessonsBetween, replaceContent, requestRevision, undoContent, versionOf } from "@/services/lessons";
 import { getProgress } from "@/services/progress";
-import { enqueue } from "@/services/jobs";
 import * as msg from "@/services/messages";
 
 type Action<S extends z.ZodType, R> = { roles: Role[]; input: S; run: (ctx: Ctx, input: z.infer<S>, role: Role) => Promise<R> };
@@ -17,6 +16,7 @@ const action = <S extends z.ZodType, R>(roles: Role[], input: S, run: Action<S, 
 
 const none = z.object({}).strict();
 const id = z.object({ id: z.number().int().positive() }).strict();
+const version = z.string().max(20);
 const day = z.string().regex(/^\d{4}-\d\d-\d\d$/);
 const S: Role[] = ["student"], A: Role[] = ["admin"], ALL: Role[] = ["student", "admin"];
 const todayOf = (ctx: Ctx) => brussels(ctx.now()).date;
@@ -94,25 +94,24 @@ export const actions = {
     const sent = new Set((await ctx.db.q<{ date: string }>("select date from sessions where date >= $1::text::date", [addDays(today, -7)])).map((s) => s.date));
     const themes = await ctx.db.q<{ id: number; theme: string | null; status: string }>("select id, theme, status from weeks where start_date >= $1::text::date order by start_date", [addDays(today, -14)]);
     return {
-      today, generating: themes.filter((w) => w.status === "generating").map((w) => w.theme),
+      today, seenAt: ctx.now().getTime(), generating: themes.filter((w) => w.status === "generating").map((w) => w.theme),
       lessons: lessons.map((l) => ({ id: l.id, date: l.date, title: l.content.title, status: l.status, locked: sent.has(l.date), theme: themes.find((w) => w.id === l.week_id)?.theme ?? null })),
     };
   }),
   "admin.lesson": action(A, id, async (ctx, i) => {
     const l = await getLesson(ctx.db, i.id);
-    return { id: l.id, date: l.date, status: l.status, content: l.content, canUndo: Boolean(l.previous_content), locked: Boolean(await getSession(ctx.db, l.date)), media: mediaMap(ctx, l.content.exercises) };
+    return { id: l.id, version: versionOf(l), date: l.date, status: l.status, content: l.content, canUndo: Boolean(l.previous_content), locked: Boolean(await getSession(ctx.db, l.date)), media: mediaMap(ctx, l.content.exercises) };
   }),
-  "admin.save": action(A, z.object({ id: z.number().int().positive(), content: lessonSchema }).strict(), async (ctx, i) => {
+  "admin.save": action(A, z.object({ id: z.number().int().positive(), version, content: lessonSchema }).strict(), async (ctx, i) => {
     const wanted = [...new Set(i.content.exercises.flatMap((e) => e.type === "match" ? e.pairs.map((p) => mediaIdOf(p.image)).filter((x) => x !== null) : []))];
     for (const m of wanted) if (!(await ctx.db.q("select 1 from media where id = $1 and mime like 'image/%'", [m])).length) throw new UserError(`La photo media:${m} n'existe pas.`);
-    await replaceContent(ctx, i.id, i.content, "keep"); return true;
+    await replaceContent(ctx, i.id, i.content, "keep", i.version); return true;
   }),
-  "admin.approve": action(A, id, async (ctx, i) => { await approveLesson(ctx, i.id); return true; }),
-  "admin.approveAll": action(A, none, (ctx) => approveAll(ctx, addDays(todayOf(ctx), 1), addDays(todayOf(ctx), 21))),
+  "admin.approve": action(A, id.extend({ version }), async (ctx, i) => { await approveLesson(ctx, i.id, i.version); return true; }),
+  "admin.approveAll": action(A, z.object({ seenAt: z.number().int() }).strict(), (ctx, i) => approveAll(ctx, addDays(todayOf(ctx), 1), addDays(todayOf(ctx), 21), i.seenAt)),
   "admin.undo": action(A, id, async (ctx, i) => { await undoContent(ctx, i.id); return true; }),
   "admin.revise": action(A, z.object({ id: z.number().int().positive(), feedback: z.string().trim().min(3).max(2000) }).strict(), async (ctx, i) => {
-    await getLesson(ctx.db, i.id);
-    await enqueue(ctx.db, ctx.now(), "revise", { lessonId: i.id, feedback: i.feedback });
+    await requestRevision(ctx, i.id, i.feedback);
     return true;
   }),
 

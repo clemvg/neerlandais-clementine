@@ -33,7 +33,7 @@ export default function Page() {
   function save() {
     const r = lessonSchema.safeParse(draft);
     if (!r.success) { setMsg(zodMessage(r.error).replace(/exercises\.(\d+)/g, (_, n) => `exercice ${Number(n) + 1}`)); return; }
-    void act(() => call("admin.save", { id, content: r.data }), "Modifications enregistrées.");
+    void act(() => call("admin.save", { id, version: data!.version, content: r.data }), "Modifications enregistrées.");
   }
   return (
     <main className="page admin edit">
@@ -43,7 +43,7 @@ export default function Page() {
       {data.locked && <p className="alert">Cette séance est déjà partie : la leçon n'est plus modifiable.</p>}
       <div className="row">
         <Link className="btn soft" href={`/lecon?apercu=${id}`}>Voir comme elle</Link>
-        {data.status === "draft" && !data.locked && <button className="btn" disabled={busy || dirty} onClick={() => act(() => call("admin.approve", { id }), "Leçon validée.")}>Valider</button>}
+        {data.status === "draft" && !data.locked && <button className="btn" disabled={busy || dirty} onClick={() => act(() => call("admin.approve", { id, version: data.version }), "Leçon validée.")}>Valider</button>}
         {data.canUndo && !data.locked && <button className="btn soft" disabled={busy || dirty} onClick={() => act(() => call("admin.undo", { id }), "Version précédente rétablie, à valider.")}>Version précédente</button>}
       </div>
       {!data.locked && <form onSubmit={(e) => { e.preventDefault(); void act(() => call("admin.revise", { id, feedback }), "Demande envoyée. La leçon corrigée arrivera dans Telegram.").then(() => setFeedback("")); }}>
@@ -54,10 +54,10 @@ export default function Page() {
         <h2>Contenu</h2>
         <Field label="Titre"><input value={draft.title} onChange={(e) => set({ title: e.target.value })} /></Field>
         <Field label="Introduction"><textarea rows={3} value={draft.intro} onChange={(e) => set({ intro: e.target.value })} /></Field>
-        <Lines label="Vocabulaire" hint="Un mot par ligne : néerlandais = français" value={draft.vocabulary.map((v) => `${v.nl} = ${v.fr}`)}
+        <Lines key={data.version} label="Vocabulaire" hint="Un mot par ligne : néerlandais = français" value={draft.vocabulary.map((v) => `${v.nl} = ${v.fr}`)}
           onChange={(l) => set({ vocabulary: l.map((x) => { const [nl = "", ...fr] = x.split("="); return { nl: nl.trim(), fr: fr.join("=").trim() }; }) })} />
         {draft.exercises.map((e, i) => (
-          <details key={`${i}-${e.id}`}>
+          <details key={`${data.version}-${i}-${e.id}`}>
             <summary><b>{i + 1}. {TYPES[e.type]}</b><span>{exerciseSummary(e)}</span></summary>
             <ExerciseForm e={e} onChange={(x) => setEx(i, x)} />
             <button type="button" className="link" onClick={() => set({ exercises: draft.exercises.filter((_, k) => k !== i) })}>Supprimer cet exercice</button>

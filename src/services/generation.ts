@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { Ctx } from "@/lib/context";
 import { LlmError, type LlmRequest } from "@/adapters/llm";
 import { CATALOG, mediaIdOf } from "@/lib/images";
+import { clip } from "@/lib/text";
 import { LESSON_MAX, LESSON_MIN, lessonSchema, zodMessage, type Lesson, type Level } from "@/lib/lesson";
 
 const BASE = `Tu es professeur de néerlandais de Belgique (Flandre) pour une francophone de Belgique.
@@ -85,7 +86,7 @@ Format : {"themes":[{"title":"60 caractères max","why":"une phrase","ideaIds":[
 export async function localThemes(ctx: Ctx): Promise<Theme[]> {
   const past = new Set((await ctx.db.q<{ theme: string }>("select theme from weeks where theme is not null")).map((w) => w.theme));
   const ideas = (await openIdeas(ctx)).filter((i) => i.body && i.category !== "mot")
-    .map((i) => ({ title: i.body.slice(0, 60), why: "Tiré de vos idées", ideaIds: [i.id] }));
+    .map((i) => ({ title: clip(i.body, 60), why: "Tiré de vos idées", ideaIds: [i.id] }));
   const house = ["Au café et au restaurant", "Prendre le train et le tram", "Chez le médecin", "Un week-end à Gand", "La météo et les saisons",
     "Au travail", "Les vêtements", "La maison", "Les voisins et la famille", "Faire les courses"].map((title) => ({ title, why: "Classique utile", ideaIds: [] }));
   return [...ideas, ...house].filter((t, i, a) => !past.has(t.title) && a.findIndex((x) => x.title === t.title) === i).slice(0, 3);

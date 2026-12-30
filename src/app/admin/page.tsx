@@ -44,7 +44,7 @@ function Lessons() {
     <>
       <h1>Leçons</h1>
       {data.generating.map((t, i) => <p key={i} className="tag">« {t} » est en préparation</p>)}
-      {drafts > 0 && <button className="btn wide" disabled={busy} onClick={() => act(() => call("admin.approveAll", {}), "Tout est validé.")}>Tout valider ({drafts})</button>}
+      {drafts > 0 && <button className="btn wide" disabled={busy} onClick={() => act(() => call("admin.approveAll", { seenAt: data.seenAt }), "Leçons validées. Celles modifiées entre-temps restent à relire.")}>Tout valider ({drafts})</button>}
       <p role="status">{msg}</p>
       {next.length ? <ul className="list">{next.map(row)}</ul> : <p>Aucune leçon à venir. Envoie /themes au bot pour préparer la prochaine semaine.</p>}
       {past.length > 0 && <><h2>Passées</h2><ul className="list">{past.map(row)}</ul></>}
