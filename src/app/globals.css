@@ -122,7 +122,7 @@ textarea { resize: vertical; }
 /* Admin */
 .admin { max-width: 720px; } .admin h2 { margin-top: 28px; } .admin h1 { margin-bottom: 12px; }
 .admin-tabs { display: flex; gap: 2px; overflow-x: auto; margin: -8px -12px 20px; padding: 4px 0; scrollbar-width: none; }
-.admin-tabs button { flex: none; min-height: 44px; padding: 0 12px; border-radius: 22px; font-weight: 700; font-size: 1rem; } .admin-tabs [aria-current] { background: var(--encre); color: #f3faef; }
+.admin-tabs button { flex: none; min-height: 44px; padding: 0 10px; border-radius: 22px; font-weight: 700; font-size: 1rem; } .admin-tabs [aria-current] { background: var(--encre); color: #f3faef; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 16px 0; } .facts dt { color: var(--doux); font-size: .95rem; } .facts dd { margin: 0; font: 750 1.45rem var(--titre); }
 table { width: 100%; border-collapse: collapse; margin-top: 8px; } th, td { text-align: left; padding: 9px 8px 9px 0; border-bottom: 1.5px solid var(--trait); } th { font-size: .9rem; color: var(--doux); }
 .edit fieldset { border: 0; padding: 0; min-width: 0; } .back { display: inline-block; padding: 8px 0; color: inherit; }
