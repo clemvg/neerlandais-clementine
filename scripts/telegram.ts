@@ -13,6 +13,11 @@ async function api(method: string, body: object = {}): Promise<any> {
 }
 switch (process.argv[2]) {
   case "ids": {
+    // Telegram refuse de lire les messages tant que le bot est branché : on le débranche d'abord.
+    if ((await api("getWebhookInfo")).url) {
+      await api("deleteWebhook");
+      console.log("Bot débranché le temps de lire les identifiants. Relance ensuite : npm run telegram -- brancher\n");
+    }
     const seen = new Map<number, string>();
     for (const u of await api("getUpdates")) { const f = u.message?.from; if (f) seen.set(f.id, f.first_name); }
     if (!seen.size) console.log("Personne n'a encore écrit au bot. Envoyez-lui « bonjour » depuis les deux téléphones, puis relancez.");
